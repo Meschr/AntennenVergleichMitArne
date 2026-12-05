@@ -23,11 +23,11 @@ H(2).f  = [3.95 4.9 5.85]*1e9;                 % placeholder: use measured freqs
 th = linspace(-pi, pi, 1441);                % signed theta -> cut from -180..180 deg
 
 
-% Inner aperture dimensions (needed by the aperture-field model)
-for n = 1:numel(H)
-    H(n).a1 = H(n).Ah - 2*H(n).w;
-    H(n).b1 = H(n).Bh - 2*H(n).w;
-end
+% % Inner aperture dimensions (needed by the aperture-field model)
+% for n = 1:numel(H)
+%     H(n).a1 = H(n).Ah - 2*H(n).w;
+%     H(n).b1 = H(n).Bh - 2*H(n).w;
+% end
 
 
 %% ---- Main loop -----------------------------------------------------------
@@ -35,25 +35,25 @@ for n = 1:numel(H)
     h = H(n);
 
     % Axial apex-to-aperture distances (similar triangles), Lh = p_e = p_h
-    rho1 = h.L * h.b1/(h.b1 - h.b);          % E-plane  (b direction)
-    rho2 = h.L * h.a1/(h.a1 - h.a);          % H-plane  (a direction)
+    rho1 = h.L * h.Bh/(h.Bh - h.b);          % E-plane  (b direction)
+    rho2 = h.L * h.Ah/(h.Ah - h.a);          % H-plane  (a direction)
     
     % Slant lengths (wall length apex-to-aperture edge), only for checking
-    rho_e = sqrt(rho1^2 + h.b1^2/4);
-    rho_h = sqrt(rho2^2 + h.a1^2/4);
+    rho_e = sqrt(rho1^2 + h.Bh^2/4);
+    rho_h = sqrt(rho2^2 + h.Ah^2/4);
 
     figure('Name',h.name,'Position',[100 100 1400 400]);
     for m = 1:numel(h.f)
         f  = h.f(m);
-        D0    = directivityBalanis(f,h.a1,h.b1,rho1,rho2,c0);   % theory (Balanis)
-        D0num = directivityNum(f,h.a1,h.b1,rho1,rho2,c0);       % check numerical
+        D0    = directivityBalanis(f,h.Ah,h.Bh,rho1,rho2,c0);   % theory (Balanis)
+        D0num = directivityNum(f,h.Ah,h.Bh,rho1,rho2,c0);       % check numerical
         fprintf('%s %.2f GHz: D0 = %.2f dBi (Balanis), %.2f dBi (numerical)\n', ...
         h.name,f/1e9,D0,D0num);
 
         % H-plane (phi = 0):  co-pol = E_phi
-        [~,Eph_H] = pyrField(th,0*th,      f,h.a1,h.b1,rho1,rho2,c0);
+        [~,Eph_H] = pyrField(th,0*th,      f,h.Ah,h.Bh,rho1,rho2,c0);
         % E-plane (phi = 90): co-pol = E_theta
-        [Eth_E,~] = pyrField(th,pi/2+0*th, f,h.a1,h.b1,rho1,rho2,c0);
+        [Eth_E,~] = pyrField(th,pi/2+0*th, f,h.Ah,h.Bh,rho1,rho2,c0);
 
         U_H = abs(Eph_H).^2;
         U_E = abs(Eth_E).^2;
@@ -86,19 +86,19 @@ if ~exist('Theory_Results','dir'), mkdir('Theory_Results'); end
 save(fullfile('Theory_Results','theory_horns.mat'),'T');
 
 %% ======================= Local functions ==================================
-function [Eth,Eph] = pyrField(th,ph,f,a1,b1,rho1,rho2,c0)
+function [Eth,Eph] = pyrField(th,ph,f,Ah,Bh,rho1,rho2,c0)
     % Far-field of pyramidal horn, Balanis (13-46b,c), E0 = 1, e^{-jkr}/r omitted
     k   = 2*pi*f/c0;
-    kx1 = k*sin(th).*cos(ph) + pi/a1;        % k'_x   (13-25c)
-    kx2 = k*sin(th).*cos(ph) - pi/a1;        % k''_x  (13-26c)
+    kx1 = k*sin(th).*cos(ph) + pi/Ah;        % k'_x   (13-25c)
+    kx2 = k*sin(th).*cos(ph) - pi/Ah;        % k''_x  (13-26c)
     ky  = k*sin(th).*sin(ph);                % k_y    (13-5a)
 
     % I1, Eq. (13-44)
     s2   = sqrt(1/(pi*k*rho2));
-    t1p  = s2*(-k*a1/2 - kx1*rho2);         % (13-25a)
-    t2p  = s2*(+k*a1/2 - kx1*rho2);         % (13-25b)
-    t1pp = s2*(-k*a1/2 - kx2*rho2);         % (13-26a)
-    t2pp = s2*(+k*a1/2 - kx2*rho2);         % (13-26b)
+    t1p  = s2*(-k*Ah/2 - kx1*rho2);         % (13-25a)
+    t2p  = s2*(+k*Ah/2 - kx1*rho2);         % (13-25b)
+    t1pp = s2*(-k*Ah/2 - kx2*rho2);         % (13-26a)
+    t2pp = s2*(+k*Ah/2 - kx2*rho2);         % (13-26b)
 
     % f1 = (kx1^2*rho2) / (2*k);              % (13-27b)
     % f2 = (kx2^2*rho2) / (2*k);              % (13-27c)
@@ -111,8 +111,8 @@ function [Eth,Eph] = pyrField(th,ph,f,a1,b1,rho1,rho2,c0)
 
     % I2, Eq. (13-45)
     s1 = sqrt(1/(pi*k*rho1));
-    t1 = s1*(-k*b1/2 - ky*rho1);   
-    t2 = s1*(+k*b1/2 - ky*rho1);
+    t1 = s1*(-k*Bh/2 - ky*rho1);   
+    t2 = s1*(+k*Bh/2 - ky*rho1);
     I2 = sqrt(pi*rho1/k) .* exp(1j*ky.^2*rho1/(2*k)) .* Ffun(t1,t2);
 
     % Eqs. (13-46b,c)
@@ -139,26 +139,26 @@ end
 % %     F = (C(t2)-C(t1)) - 1j*(S(t2)-S(t1));
 % % end
 
-function D0 = directivityBalanis(f,a1,b1,rho1,rho2,c0)
+function D0 = directivityBalanis(f,Ah,Bh,rho1,rho2,c0)
     % Pyramidal horn directivity, Balanis Eq. for D_p (Fresnel form), result in dBi
     lam = c0/f;
-    u = (sqrt(lam*rho2)/a1 + a1/sqrt(lam*rho2))/sqrt(2);
-    v = (sqrt(lam*rho2)/a1 - a1/sqrt(lam*rho2))/sqrt(2);
-    w = b1/sqrt(2*lam*rho1);
+    u = (sqrt(lam*rho2)/Ah + Ah/sqrt(lam*rho2))/sqrt(2);
+    v = (sqrt(lam*rho2)/Ah - Ah/sqrt(lam*rho2))/sqrt(2);
+    w = Bh/sqrt(2*lam*rho1);
 
     Cu = fresnelc(u);  Su = fresnels(u);
     Cv = fresnelc(v);  Sv = fresnels(v);
     Cw = fresnelc(w);  Sw = fresnels(w);
 
-    Dp = 8*pi*rho1*rho2/(a1*b1) * ((Cu-Cv)^2 + (Su-Sv)^2) * (Cw^2 + Sw^2);
+    Dp = 8*pi*rho1*rho2/(Ah*Bh) * ((Cu-Cv)^2 + (Su-Sv)^2) * (Cw^2 + Sw^2);
     D0 = 10*log10(Dp);
 end
 
-function D0 = directivityNum(f,a1,b1,rho1,rho2,c0)
+function D0 = directivityNum(f,Ah,Bh,rho1,rho2,c0)
     % Numerical directivity: D0 = 4*pi*Umax/Prad
     t = linspace(0,pi,181);  p = linspace(0,2*pi,181);
     [T,P] = meshgrid(t,p);
-    [Et,Ep] = pyrField(T,P,f,a1,b1,rho1,rho2,c0);
+    [Et,Ep] = pyrField(T,P,f,Ah,Bh,rho1,rho2,c0);
     U    = abs(Et).^2 + abs(Ep).^2;
     Prad = trapz(p,trapz(t,U.*sin(T),2));
     D0   = 10*log10(4*pi*max(U(:))/Prad);

@@ -52,6 +52,8 @@ G.ph = linspace(0,2*pi,721);
 % Signed-theta grid for principal-plane cuts
 tc = linspace(-90,90,1801);
 
+
+
 %% ---- Q1: uniform array ---------------------------------------------------
 % Theoretical array factor (uniform, broadside, along y):
 %   AF(psi) = sum_{n=1}^{N} exp(j (n-1) psi) = exp(j(N-1)psi/2) * sin(N psi/2)/sin(psi/2)
@@ -89,6 +91,10 @@ wU  = ones(1,N);
 [D1, Ppk1] = directivity(wU,N,G,k,a,b,d);
 cut1 = principalCuts(wU,yn,tc,k,a,b,Ppk1,D0el);
 fprintf('\nChosen N = %d: D0 = %.2f dBi\n', N, D1);
+
+% Array factor at broadside (theta = 0) = maximum for the uniform array
+AF0 = arrayFactor(0, pi/2, wU, yn, k);
+fprintf('  AF(theta = 0) = %.2f  (%.2f dB)\n', abs(AF0), 20*log10(abs(AF0)));
 
 fig = figure('Name','Q1 uniform','Position',[100 100 1200 420]);
 plotCut(subplot(1,2,1), cut1.phi0,  tc, 'Uniform', cfg, readHFSS(cfg.hfss.Q1, 0));
