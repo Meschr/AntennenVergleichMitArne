@@ -3068,6 +3068,7 @@ $begin 'AnsoftProject'
 						SimValue('DirL3Y', 1, 90, true, SimValueID=1374, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0)
 						SimValue('GainL3Y', 1, 90, true, SimValueID=1375, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0)
 						SimValue('GainL3X', 1, 90, true, SimValueID=1376, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0)
+						SimValue('DirL3X', 1, 90, true, SimValueID=1440, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0)
 						$begin 'Sweeps'
 							$begin 'Sweep'
 								Variable='Freq'
@@ -3226,6 +3227,7 @@ $begin 'AnsoftProject'
 						SimValue('DirTotal', 1, 90, true, SimValueID=1366, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0)
 						SimValue('DirL3Y', 1, 90, true, SimValueID=1367, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0)
 						SimValue('GainL3X', 1, 90, true, SimValueID=1377, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0)
+						SimValue('DirL3X', 1, 90, true, SimValueID=1441, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0)
 						$begin 'Sweeps'
 							$begin 'Sweep'
 								Variable='Freq'
@@ -3438,6 +3440,7 @@ $begin 'AnsoftProject'
 						SimValue('DirTotal', 1, 90, true, SimValueID=1372, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0)
 						SimValue('DirL3Y', 1, 90, true, SimValueID=1373, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0)
 						SimValue('GainL3X', 1, 90, true, SimValueID=1378, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0)
+						SimValue('DirL3X', 1, 90, true, SimValueID=1442, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0)
 						$begin 'Sweeps'
 							$begin 'Sweep'
 								Variable='Freq'
@@ -4678,15 +4681,15 @@ $begin 'AnsoftProject'
 										$end 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
 									$end 'DesignSolnDefn'
 									ID=37
-									VersionID=59
-									Name='dB(GainL3X)'
+									VersionID=65
+									Name='dB(DirL3X)'
 									TieNameToExpr=true
 									$begin 'Components'
 										$begin 'TraceComponentDefinition'
 											Expr='Theta'
 										$end 'TraceComponentDefinition'
 										$begin 'TraceComponentDefinition'
-											Expr='dB(GainL3X)'
+											Expr='dB(DirL3X)'
 										$end 'TraceComponentDefinition'
 									$end 'Components'
 									$begin 'ExtendedTraceInfo'
@@ -4815,15 +4818,15 @@ $begin 'AnsoftProject'
 										$end 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
 									$end 'DesignSolnDefn'
 									ID=39
-									VersionID=61
-									Name='dB(GainL3X)_1'
+									VersionID=67
+									Name='dB(DirL3X)_1'
 									TieNameToExpr=true
 									$begin 'Components'
 										$begin 'TraceComponentDefinition'
 											Expr='Theta'
 										$end 'TraceComponentDefinition'
 										$begin 'TraceComponentDefinition'
-											Expr='dB(GainL3X)'
+											Expr='dB(DirL3X)'
 										$end 'TraceComponentDefinition'
 									$end 'Components'
 									$begin 'ExtendedTraceInfo'
@@ -4952,15 +4955,15 @@ $begin 'AnsoftProject'
 										$end 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
 									$end 'DesignSolnDefn'
 									ID=40
-									VersionID=63
-									Name='dB(GainL3X)_2'
+									VersionID=69
+									Name='dB(DirL3X)_2'
 									TieNameToExpr=true
 									$begin 'Components'
 										$begin 'TraceComponentDefinition'
 											Expr='Theta'
 										$end 'TraceComponentDefinition'
 										$begin 'TraceComponentDefinition'
-											Expr='dB(GainL3X)'
+											Expr='dB(DirL3X)'
 										$end 'TraceComponentDefinition'
 									$end 'Components'
 									$begin 'ExtendedTraceInfo'
@@ -5081,7 +5084,7 @@ $begin 'AnsoftProject'
 						NextUniqueID=41
 						MoveBackwards=false
 						$begin 'NextVersID'
-							NextUniqueID=64
+							NextUniqueID=70
 							MoveBackwards=false
 						$end 'NextVersID'
 					$end 'ReportManager'
