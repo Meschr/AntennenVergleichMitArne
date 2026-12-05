@@ -47,7 +47,7 @@ for n = 1:numel(src)
     for m = 1:numel(th.f)
         fG  = th.f(m)/1e9;
         fig = figure('Name',sprintf('%s %.2f GHz',s.name,fG), ...
-                     'Position',[100 100 1200 420]);
+                     'Position',[100 100 1200 520]);%'Position',[100 100 1200 420]);
         planes = {'E-plane', cfg.phiE, th.DE(m,:);
                   'H-plane', cfg.phiH, th.DH(m,:)};
 
@@ -83,8 +83,10 @@ for n = 1:numel(src)
             xlim(ax,[-180 180]); ylim(ax,[peak-cfg.dynRange, peak+3]);
             xticks(ax,-180:45:180);
             xlabel(ax,'\theta [deg]'); ylabel(ax,'D [dBi]');
-            title(ax,sprintf('%s, %s (\\phi = %g°), %.2f GHz',s.name,plane,phi,fG));
-            legend(ax,'Location','south','Interpreter','none');
+            %title(ax,sprintf('%s, %s (\\phi = %g°), %.2f GHz',s.name,plane,phi,fG));
+            title(ax,sprintf('%s, \\phi = %g°, %.2f GHz',s.name,phi,fG));
+            %legend(ax,'Location','south','Interpreter','none');
+            legend(ax,'Location','northeast','FontSize',7,'Interpreter','none');
         end
         saveFig(fig, cfg.outDir, sprintf('%s_%s',tag,fstr(fG)), cfg.formats);
     end
