@@ -1,0 +1,21 @@
+DesignVariation : $a='47.549999999999997mm' $A_h='216mm' $b='22.199999999999999mm' $B_h='160mm' $l='68mm' $L_h='240mm' $lambda_1='75.896824810126574mm' $lambda_2='7.4749999999999996mm' $w='8.4000000000000004mm'
+Setup : MiddleF
+
+==================
+Number of Passes
+Completed : 3
+Maximum   : 6
+Minimum   : 1
+==================
+Criterion : Max Mag. Delta S
+Target    : 0.02
+Current   : 0.00090737
+Target Consecutive Passes  : 1
+Current Consecutive Passes : 1
+Converged : Yes
+==================
+Pass Number|Solved Elements|Max Mag. Delta S|
+          1|          21953|             N/A|
+          2|          27966|        0.038083|
+          3|          35691|      0.00090737|
+
