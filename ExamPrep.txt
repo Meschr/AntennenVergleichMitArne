@@ -1,3 +1,6 @@
+Für die Oral Exam Vorbereitung auf Englisch auch
+2 Berichte berücksichtigen: 30430_Advanced_antenna_techniques_PR1 und 30430_Advanced_antenna_techniques_Project
+
 1. WireAntenna:
 -> Start with drawing - start with 
 -> Current distribution -> radiation pattern -> also what happens at different length /diameters
@@ -70,3 +73,94 @@ Expected:
 	Compensation:
 	Bazooka Balun: 1 option metal sleeve
 	
+4. Uniform arrays and sidelobe reduction
+- Topics for exam PDF S.11-15
+- and Report 1+ 2(Problem2)
+5. Phase arrays and beamforming
+- Topics for exam PDF S.11-15
+- and Report 1+2(Problem2)
+6. Microstrip Patch Antenna
+- cavity model in Topics for exam PDF S.15
+
+
+
+7. Ultra-Wideband Antenna
+- important formula Channel capacity C = B*log_2(1+S/N) 
+--> with higher Bandwith B lower S/n = SNR possible for same information density
+- again: Q determins B --> low Q desired since Q = Energy stored / Energy radiated
+
+LPDA (Logarithmic Periodic Dipole Array)
+- called "Array", but different elements --> no Array Factor
+- superposition of dipols
+ with
+- Dimensions l2/l1 = ln+1/ln and d2/d1 = dn+1/dn
+- alligend on z achsis: lowest f on the right side in positive z and biggest dipole
+- main beam in negative z "quasi endfire" through 180° phaseshift feeding between elements
+- phase shift 180° is importand because Ohne Kreuzung liefe die Phase mit der Welle mit, und der Strahl ginge Richtung lange Elemente, durch die Reflektoren hindurch. Mit der 180°-Umkehr und dem kurzen Abstand ergibt sich eine Phasenfolge, die nach vorne zur Spitze addiert.
+- with low f: the big dipole is radiating and the smaller give more directivity because pointing vector always othogonal to wave and the wave gets flat at the smaller dipols (scratch in notes)
+- dipoles resonate at frequencies > fN
+- diffraction dominates
+- act as directors for element N
+- with hig f: the smaller dipols radiate and the bigger act as reflectors
+- dipoles resonate at frequencies < fN
+- reflection dominates
+- act as reflectors for element N
+- there is a optimum relative spacing sigma for every scale fator tau= ln+1/ln
+
+Yagi-Uda vs. LPDA:
+- YU only 1 active dipole, the rest are reflectors and directors all directors same length
+- LPDA every dipole active
+
+Frequency invariance:
+- Conical Antenna only dependent on angles
+- Radiation pattern similar to dipole
+- input impedance depends on opening angle alpha NOT on f
+- I(r) = current on surface
+- V(r) = voltage on radius r
+- practical format: mesh cone (distance between smaller than biggest lambda), bow-tie dipole and bowtie monopole
+
+Spiral antenna:
+- Archimedean spiral and Equinagular spiral
+- circular polarized signal
+- both have bidirectional pattern because of Symmetrie but 1/2P get lost 
+- lowest f is radiated at higher r (outside) and higher f is radiated closer to the center
+- reflections in time analysis with S11
+
+Vivaldi:
+- slot with exponential opening
+- feed width determines highest f and opening width lowest f
+- Issues: - Gain will vary with frequency - Current at the end of tapering deteriorates perfromance --> solve with vias at the edge
+
+Time Domain Analysis:
+- Gauss impuls for test
+- we get group delay, transisent response h(t), FWHM, ringing time
+- circular polarization by multiplication with j (because 90° would depend on f) --> in time domain derivation of the pulse
+
+feed difficult with high B --> trad. delay lines (out of scope 180°phase shifter)
+
+
+8. Aperture Antenna:
+- Report 2(Problem1)
+- Ex. Horns, reflector Antennas, slotted waveguide, microsstrip
+- Love's equivalence principle and huygens' principle to describe 
+- if S is large and curvature small--> image theory can be applied LOCALLY 
+- Maxwell Equtions short explained 
+- Similarity to array factors but integral instead sum
+- Multi-dimensional Fourier integral: the far-field is
+essentially the Fourier transform of the sources
+- Er and Hr = 0
+- E and H in theta and phi orthogonal
+
+Rectangular Aperture:
+- TE10 Mode: E field higher sidelobe level than H-Field
+- sinc shape
+- dimensions: increase a we get more modes (TE10 TE20 …) --> more sidelobes  (first with -13dB) and narrower beam
+- increase b: TE01, TE02 more modes and same behavior
+--> with TE10 the E-Field has higher sidelobes than the hField
+- circular aperture also Fourier transform equal
+- TE11 mode: dip in H-Plane
+
+GENERAL CHARACTERISTICS Aperture Antennas:
+- Directivity is proportional to the electrical aperture area 
+
+
