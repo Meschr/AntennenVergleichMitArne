@@ -1,0 +1,72 @@
+1. WireAntenna:
+-> Start with drawing - start with 
+-> Current distribution -> radiation pattern -> also what happens at different length /diameters
+-> start with half wave dipol
+-> resonance and anti resonance
+-> durchmesser erhÖhen-> bandbreite geht hoch -> q geht runter weil oberflÄche wird grÖẞer also mehr flÄche die abstrahlen kann 
+-> crossed dipole vllt -> circular polarisation and also bandbreite erhÖht.
+-> kleines Q heist nicht viel abgestrahlt. kann auch sein dass ohmisch viel verheizt wird.
+-> impedanze kennlinie mit zwei resonanzfrequenzen eine mit hÖherem realteil
+
+2. Antenna Miniaturization:
+-> lambda/2 dipole and lamda/4 monopole 
+-> start of with example
+-> push to lower freq-> what happens with radiation pattern, gain,q,efficiency
+-> harrington limit 
+-> matching
+
+	Limitations
+	-> begrenzte ground plane size -> kann nicht unendlich groẞ sein und kein PEC und an den ecken gibt es diffractions
+	-> bei miniturization sinkt rrad und deshalb auch die effizient und damit auch der gain
+	-> effective area ist gröẞer als reale area wegen fringing effekt
+	
+	-> Chu-Harrington how many fundamentals fit into the sphere (only fundamental modes are radiated, others store energy) --> hogher Q , lower BW
+	
+	Assumption:
+	For RLC modell that you can seperate Rrad and Rloss in series resistors
+	
+	Learning:
+	we want to reduce S11
+	2 ways to miniturize: impedance matching or adjuist input impedance -> problem increase in Q -> lowers bandwith -> losses are increasing
+	matching circuit also has a certain bandwith --> together with high Q this lowers BW
+	one possibility: high permetttivity sourundig dipole (er >> 1) --> Q increases but lambda decreases
+	
+	--> Q always increases with minutarization and therefore 
+	
+	To understand modes:
+	- Huygen's source
+	radius a 
+	k = 2pi/lambda
+	
+	spherical modes 	--> discrete number of solutions for maxwell equations
+	spectrum is givenb by superposition of all radiated modes -> weighted sum of spherical modes 
+	cut-off size: minimum electrical size --> if smaller, energy of this mode is only stored
+	Small Antenna: less modes --> more simple radiation patter, but less directivity
+	
+	
+3. Balanced and Unbalanced
+Expected:
+-> wich antennas are balanced which unbalanced
+-> in combination with the feeding mechanism
+-> understand common current, why problematic, when does it occur
+-> how to remove/compensate
+-> take wire antenna as example -> crossreference to wire antennas
+
+	Antennas:  
+	-Dipol is balanced
+	-Monopol is unblanced
+	-Patch antenna unbalanced
+	
+	Feed Mechanism:
+	-COAX is unbalanced
+	-Twisted wire
+	-Microstrip is unblanced except differntial microstrip
+	-CPWG is unbalanced 
+	
+	Problem with common current:
+	- undesired due to reduced accepted power and issues with measurement
+	- effect is especially significant but not exclusive to compact antennas
+	
+	Compensation:
+	Bazooka Balun: 1 option metal sleeve
+	

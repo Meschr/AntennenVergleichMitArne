@@ -20,7 +20,8 @@ clear; close all; clc;
 %% ---- Configuration -------------------------------------------------------
 cfg.theoryFile = fullfile('Theory_Results','theory_horns.mat');
 cfg.outDir     = 'plotresults';
-cfg.formats    = {'png','pdf'};
+%cfg.formats    = {'png','pdf'};
+cfg.formats    = {'png'};
 cfg.fTolGHz    = 0.06;                      % max mismatch when pairing frequencies
 cfg.phiCuts    = [0 90];                    % plotted phi cuts [deg] (left, right)
 cfg.dynRange   = 70;                        % plotted dynamic range [dB]
@@ -36,10 +37,10 @@ src(1).hfssCo = fullfile(ludDir,'Ka','Directivity_2D_*.csv');
 src(1).hfssCx = fullfile(ludDir,'Ka','Crosspolar_L3X.csv');
 src(1).coName = 'DirL3Y';  src(1).cxName = 'DirL3X';     % y-polarised horn
 src(1).meas   = fullfile('Measurement_Results','NSI_SGH_Group2','NSI_SGH_Group2_FF.mat');
-src(2).name   = 'C-band';                                 % files still to come
-src(2).hfssCo = fullfile(ludDir,'C','Directivity_2D_*.csv');
+src(2).name   = 'C-band';
+src(2).hfssCo = fullfile(ludDir,'C','Directivity_C_2D_*.csv');
 src(2).hfssCx = fullfile(ludDir,'C','Crosspolar_L3X.csv');
-src(2).coName = 'DirL3Y';  src(2).cxName = 'DirL3X';     % check once the export exists
+src(2).coName = 'DirL3Y';  src(2).cxName = 'DirL3X';     % y-polarised horn
 src(2).meas   = fullfile('Measurement_Results','C_band','C_band_FF.mat');
 
 colT = [0 0 0];  colH = [0 0.35 0.85];  colM = [0.85 0.2 0.1];
@@ -120,8 +121,13 @@ for n = 1:numel(src)
 
             xlim(ax,[-180 180]); ylim(ax,[peak-cfg.dynRange, peak+3]);
             xticks(ax,-180:45:180);
-            xlabel(ax,'\theta [deg]'); ylabel(ax,'D [dBi]');
-            title(ax,sprintf('%s, \\phi = %g°, %.2f GHz',s.name,phi,fG));
+            xlabel(ax,'\theta [deg]');
+            if p == 1   % frequency only once, as a row label left of the first cut
+                ylabel(ax,{sprintf('\\bf%.2f GHz',fG), '\rmD [dBi]'});
+            else
+                ylabel(ax,'D [dBi]');
+            end
+            title(ax,sprintf('%s, \\phi = %g°',s.name,phi));
             legend(ax,'Location','northeast','FontSize',7,'Interpreter','none');
         end
         saveFig(fig, cfg.outDir, sprintf('%s_%s',tag,fstr(fG)), cfg.formats);
