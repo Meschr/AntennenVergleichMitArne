@@ -1,6 +1,11 @@
 Für die Oral Exam Vorbereitung auf Englisch auch
 2 Berichte berücksichtigen: 30430_Advanced_antenna_techniques_PR1 und 30430_Advanced_antenna_techniques_Project
 
+Anweisung: auf englisch, sehr kompakt halten, Dient zur Vorbereitung auf das Oral Exam - ohne Hilfsmittel 20 min reden über eines der themen, nur die wichtigsten Formeln angeben,
+immer die Grundkonzepte der fragen beantworten (siehe Topics for Exam),
+besonders wichtig immer: was passiert, wenn man parameter x,y (z.B. lambda, size etc.) ändert.
+
+
 1. WireAntenna:
 -> Start with drawing - start with 
 -> Current distribution -> radiation pattern -> also what happens at different length /diameters
@@ -162,5 +167,115 @@ Rectangular Aperture:
 
 GENERAL CHARACTERISTICS Aperture Antennas:
 - Directivity is proportional to the electrical aperture area 
+Dap = 4pi/lambda^2 * A
 
+efficencie nap --> Dap = nap*4pi/lambda^2 *A
+
+9. Pyramidal Horn Antennas
+- simple design, manufacture and describing
+- wideband
+- standard for calibration and measuements
+- MATCHING Device between waveguide and open space
+--> Horn provides gradual change (flare) so most forwad propagated energy is radiated
+- High directivity (narrower beamwidth)
+- better impedance and good radiation efficiency
+
+- Horn as apperture antenna --> huygens law --Y TE10 mode describes the equivalent currents well aproximated
+- Aperture Field is cosine tapered in TE10
+--> Field goes to zero at the aperture edge
+- y polarized horn centered in XY-plane
+- quadratic phase error because different wave traveldistance
+--> causes lower directivity (wider main beam) and higher sidelobe level
+- phase error in E-plane higher because aperture rim is radiating completely, lower in H-plane because cosine tapered towards the rim
+- Ez and Hz are not zero because of fringing --> arperture rim
+- strongest in e plane, H plane weaker (cos taper) 
+--> this leads to higher side lobes 
+- Far Field Pattern (2D Fourier Transform of apperture field): 
+1. Equivalent aperture currents (no fringing and backradiation)
+2.  Vector potentials A and F from electric and magnetic
+current sources
+3. Far-fields from vector potentials
+
+Far field separateble because near apperture field is so 
+- (cos(theta)+1) huygens factor = 0 for theta >180 --> no backradiation
+- model has no XPolarization and no backradiation
+- short horns have no in-axis peak directivity
+- no crosspol with a ideal horn ෝ𝒄𝒐 = 𝜽෡ cos 𝜑 − 𝜑଴ − 𝝋ෝ sin 𝜑 − 𝜑଴
+𝒂ෝ𝒄𝒙 = −𝜽෡ sin 𝜑 − 𝜑଴ + 𝝋ෝ cos 𝜑 − 𝜑଴
+
+- Directivity of horn:
+- loss increases with phase error, stronger for Eplane
+Optimal horn:
+• Smallest horn providing a given 𝐷 (grafik for b1 optimum and p (dimensions))
+- optimal in E-Plane & in H-Plane
+-Aperture efficiency of the optimal horn ≈ 50% (non-optimal horns can have higher effiency)!
+
+Conical Horn TE11
+
+10. Corrugated Horn:
+- symmetrical beam
+- low side lobes
+- lower defraction
+- E plane tapered as H-Plane with cos
+- very low crosspolarization because E and H Plane are similar
+- downside: horn becoms more narrowband
+
+
+11. Single Reflector Antennas:
+- An antenna consisting of one or more reflecting surfaces and a radiating (or receiving) feed system
+
+
+3 Cone sections: Important: Skizzen with focal points
+1. beta < alpha Hyperbola
+beta = alpha Parabola: 1 focal point on z and one in infinity --> very high gain and narrow beam (Sattelies, very weak signals)
+- very high gain (d/lambd)^2 skaliert --< je größer desto besser, lohnt sich nicht für kleine
+- easy and cheap for gain
+- wideband
+- negativ: groß, sperrig, nicht steeren
+alpha < beta Ellipse
+
+- big aperture --> high gain
+- narrow beam
+- reflector frequency Independent
+- but feed varies phasecenterbecause of phaelag --> different focal length and therefore different behavior
+
+- offset feed:
+- less blocking of main reflector
+- but negative: more cross pol because eliptical rim and no spherical anymore
+. 
+
+Scattering 
+three methods can be applied:
+- Field-based method (Geometrical Optics/Geometrical Theory of Diffraction)
+- Current-distribution method (Physical Optics/Physical Theory of Diffraction)
+- Aperture-distribution method
+ 
+Go and GOD --> E = Ed + Er + Edif
+
+Physical optics PO:
+- Es = integral(G*Js dS)
+--> scattered fields is radiated by currents induced on the scatterer
+- Js = 2n x H --> assumption H incident = H reflected
+
+Accuracy of the PO Current on Box
+• The further the distance to edges and
+corners, the better the PO current
+approximation
+• Take into account the presence of the edges:
+- importand: Physical Optics current is not accurate
+close to edges --> Js = Js_PO + JS_PTD
+
+Features of MoM
+• The scattered field is exact
+• Memory requirements are large
+• Computational time is long
+• Do not use MoM if reflector size is larger than 20 wavelengths (PO+PTD is surprisingly accurate)
+
+Scanning the Beam
+- moving up the "focal plane" 
+--> direcivity curve verschmiert --> wegen koma phase error (außerhalb des Focalpoints haben nicht merh alle rays die gleiche strecke im paraboloid)
+
+- Line Feed
+- better steering 
+Nachteil narrower band because waveguides are tuned to certain frequency
 
