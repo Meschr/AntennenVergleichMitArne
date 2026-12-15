@@ -331,3 +331,28 @@ Cassegrain is preferred since it takes up less volume than Gregorian (Cassegrain
 • Compensated offset: Gregorian is preferred since blockage is less likely due to extent of subreflector (Gregorian further away)
 
 
+13. Measurments:
+FarFieldMeasurements: Reflection Range and free space range
+Near Field Measurements: Planar, Cylindrical, Spherical
+
+Reflection Range: On a reflection range, the ground is made smooth and highly reflective, and the source height h_t and AUT height h_r are chosen so that the direct and reflected rays add constructively at the AUT.
+-> lower towers, nearly uniform quasi plane wave
+
+farfield condition: R > 2D^2/lambda -> phase error < 22.5°(pi/8) --> D = largest dimension of AUT
+
+Compact Antenna test ranges: allows for farfield measurents at distances smaller than 2D^2/lambda by using a reflector to collimate the wavefront from the AUT. The reflector is designed to produce a plane wave in the far field of the AUT.
+-> rolled edge: better but uncommon (probably because of manufacturing cost)
+-> knife edge: more common, but worse performance. Ray gets split into multiple small rays at the edges. (edge diffraction)
+
+Absorber minimize reflected waves and maximize absorbed icident enegery as heat. Absorber same impedance as freespace, so no reflection occurs. Absorber is lossy, so incident energy is absorbed and converted to heat. Absorber is made of foam with a resistive coating. The foam is shaped into pyramids to minimize reflections.
+The pyramids are designed to be at least 1/4 wavelength tall at the lowest frequency of interest.
+
+
+
+
+
+
+
+
+
+
