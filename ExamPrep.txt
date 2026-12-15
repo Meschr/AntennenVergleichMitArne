@@ -279,3 +279,55 @@ Scanning the Beam
 - better steering 
 Nachteil narrower band because waveguides are tuned to certain frequency
 
+Feed Tilt
+- 2 options
+1. Feed alligned with cone axis
+2. Feed directet to center of refletor --> normal max directivity 
+
+- Reduce spillover: more taper in feed (lower sidelobes)
+--> maybe rolled edge ?
+
+Spillover efficiency :
+- design rule: -1 to -15dB taper towards the edges
+- Formeln für Directivity with apperture efficiency and other efficiency
+
+E-Field in the apperture:
+E = -Ef +2n * Efn --> efield from the feed allows us to calculate the reflected apperture field
+
+formel für Ea =  exp(2jkf )r0 ˆx0e✓0 --> with no crosspolar
+Field in der mitte ist größer als aussen, wegen des feed tapers cos^2(theta/2)
+
+offset reflector ore crosspolar because less symmetric
+-->> to reuce this go further away with the feed to get more symm view again
+
+12. Dual Reflector
+- Advantages:
+• Easy access to feed and more compact
+• Reduced noise from ground
+• Reduction of X-pol in offset systems
+• Possibility of shaping
+
+(Single reflector: reflections from ground increase noise Temp)
+
+Hyperboloid
+Excentricity : e = sqrt(1+a^2/b^2)
+e < -1 concave
+e > 1 convex
+
+Ellipsoid
+Excentricity : e = sqrt(1-a^2/b^2)
+
+Cassegran: Hyperboloid is sub-Reflector
+Gregorian: Ellipsoid is sub-Reflector
+8also called magnification)
+Equivalent Focal length with figure very importand --> with this possible to calculate as single equivalent paraboloid 
+
+Design Guide: Cassegrain is preferred over Gregorian due to less occupied volume and subreflector small enough least blockage and big enough to reflect everything
+
+The dual offset geometry allows for reduction in cross polarization as compared to the single offset reflector (“compensated”, “Mizuguchi condition”, “Dragone condition”). This corresponds to the offset of the equivalent paraboloid being zero
+
+Centre-fed: 
+Cassegrain is preferred since it takes up less volume than Gregorian (Cassegrain smaller)
+• Compensated offset: Gregorian is preferred since blockage is less likely due to extent of subreflector (Gregorian further away)
+
+
